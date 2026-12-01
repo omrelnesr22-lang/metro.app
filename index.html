@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام تذاكر المترو الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#22343c;--mute:#6b7c85;--deep:#1f4e5f;--acc:#2f8f83;--soft:#eef5f3;--line:#d3e3df;--ok:#1d7a4d;--okb:#e0f3e8;--bad:#b3392f;--badb:#fbe6e3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e3eeeb;--mute:#8fa3ab;--deep:#7fc4b8;--acc:#4fb3a5;--soft:#1f3037;--line:#2b414a;--ok:#6fd6a0;--okb:#173a2a;--bad:#f08a80;--badb:#3d1f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191d;--card:#18252b;--ink:#e3eeeb;--mute:#8fa3ab;--deep:#7fc4b8;--acc:#4fb3a5;--soft:#1f3037;--line:#2b414a;--ok:#6fd6a0;--okb:#173a2a;--bad:#f08a80;--badb:#3d1f1c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-weight:800;font-size:22px;margin:4px 0;color:var(--deep)}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+nav{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:14px;margin-bottom:14px}
+nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:10px;font:500 14px "Tajawal",sans-serif;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--card);color:var(--deep);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+section{display:none}section.on{display:block}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.c h2{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--deep)}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+select,button.b{width:100%;font:500 15px "Tajawal",sans-serif;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.b{background:var(--deep);color:var(--bg);border:0;font-weight:800;cursor:pointer;margin-top:12px}
+button.b.s{background:var(--soft);color:var(--deep);border:1px solid var(--line);margin-top:0}
+.r{display:flex;gap:8px}.r>*{flex:1}
+.price{font-size:26px;font-weight:800;color:var(--acc);text-align:center;margin:10px 0 0}
+.bal{font-size:30px;font-weight:800;color:var(--deep)}
+.t{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.t svg{width:84px;height:84px;flex:none;background:#fff;padding:4px;border-radius:8px}
+.t b{font-size:15px}.t small{display:block;color:var(--mute)}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.tag.v{background:var(--okb);color:var(--ok)}.tag.u{background:var(--badb);color:var(--bad)}
+.res{border-radius:14px;padding:16px;text-align:center;font-weight:800;font-size:18px;margin-top:12px;display:none}
+.res.ok{display:block;background:var(--okb);color:var(--ok)}.res.no{display:block;background:var(--badb);color:var(--bad)}
+.res small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.k b{display:block;font-size:24px;color:var(--deep)}.k span{font-size:12px;color:var(--mute)}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--acc);min-width:4px}
+.bar span:first-child{width:78px;flex:none}
+.m{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.m:last-child{border:0}
+.m button{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:10px;padding:5px 12px;font:500 13px "Tajawal",sans-serif;cursor:pointer}
+.alert{background:var(--badb);color:var(--bad);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:8px;display:none}
+.lg{font-size:13px;display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);gap:8px}
+.e{color:var(--mute);font-size:13px;text-align:center;padding:8px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🚇 نظام تذاكر المترو الذكي</h1>
+<p class="sub">نموذج تجريبي: البيانات تُحفظ مؤقتًا في الصفحة فقط، والأسعار والمحطات للتوضيح.</p>
+<nav>
+<button class="on" data-t="p">تطبيق الراكب</button>
+<button data-t="g">البوابة</button>
+<button data-t="a">لوحة الإدارة</button>
+</nav>
+
+<section id="p" class="on">
+<div class="c"><h2>شراء تذكرة</h2>
+<label>محطة الركوب</label><select id="from"></select>
+<label>محطة الوصول</label><select id="to"></select>
+<div class="price" id="pr"></div>
+<label>وسيلة الدفع</label>
+<select id="pay"><option>محفظة إلكترونية</option><option>بطاقة بنكية</option><option>رصيد الكارت الذكي</option></select>
+<button class="b" id="buy">ادفع وأصدر التذكرة</button>
+<div class="res" id="pres"></div></div>
+<div class="c"><h2>الكارت الذكي</h2>
+<div class="bal"><span id="bal">20</span> جنيه</div>
+<label>شحن الرصيد</label>
+<div class="r"><button class="b s" data-top="10">+10</button><button class="b s" data-top="20">+20</button><button class="b s" data-top="50">+50</button></div></div>
+<div class="c"><h2>تذاكري</h2><div id="tl"></div></div>
+</section>
+
+<section id="g">
+<div class="c"><h2>بوابة الدخول</h2>
+<label>محطة البوابة</label><select id="gst"></select>
+<label>التذكرة (رمز QR)</label><select id="gt"></select>
+<div class="r" style="margin-top:12px"><button class="b" style="margin:0" id="gtk">مرّر التذكرة</button><button class="b s" id="gcd">مرّر الكارت</button></div>
+<div class="res" id="gres"></div></div>
+<div class="c"><h2>آخر العمليات</h2><div id="glog"></div></div>
+</section>
+
+<section id="a">
+<div class="c"><h2>ملخص التشغيل</h2>
+<div class="g"><div class="k"><b id="k1">0</b><span>تذاكر مباعة</span></div><div class="k"><b id="k2">0</b><span>الإيرادات (جنيه)</span></div><div class="k"><b id="k3">0</b><span>مرور مسموح</span></div><div class="k"><b id="k4">0</b><span>مرور مرفوض</span></div></div></div>
+<div class="c"><h2>المبيعات حسب محطة الركوب</h2><div id="bars"></div></div>
+<div class="c"><h2>حالة الماكينات</h2><div class="alert" id="al"></div><div id="mc"></div></div>
+<button class="b s" id="rst" style="margin-bottom:20px">إعادة ضبط التجربة</button>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const ST=["المرج","عين شمس","المطرية","الدمرداش","غمرة","الشهداء","عرابي","ناصر","السادات","سعد زغلول","السيدة زينب","المعادي","حلوان"];
+const FARE=8;
+const fare=(a,b)=>{const n=Math.abs(a-b);return n<=5?6:n<=9?8:10};
+const fresh=()=>({tk:[],bal:20,log:[],sales:[],mc:[{n:"ماكينة الشهداء",ok:true},{n:"ماكينة السادات",ok:true},{n:"ماكينة المعادي",ok:true}]});
+let S=fresh();
+const $=i=>document.getElementById(i);
+const now=()=>new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+const opts=(el,arr,sel)=>{el.innerHTML=arr.map((s,i)=>`<option value="${i}">${s}</option>`).join("");if(sel!=null)el.value=sel};
+opts($("from"),ST,5);opts($("to"),ST,8);opts($("gst"),ST,5);
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+  draw();
+});
+
+function qr(code){
+  try{const q=qrcode(0,"M");q.addData(code);q.make();return q.createSvgTag(4)}
+  catch(e){return `<svg viewBox="0 0 10 10"><text x="1" y="6" font-size="2">${code}</text></svg>`}
+}
+function res(el,ok,t,s){el.className="res "+(ok?"ok":"no");el.innerHTML=t+(s?`<small>${s}</small>`:"")}
+function upPrice(){const a=+$("from").value,b=+$("to").value;$("pr").textContent=a===b?"اختر محطتين مختلفتين":fare(a,b)+" جنيه"}
+$("from").onchange=$("to").onchange=upPrice;
+
+$("buy").onclick=()=>{
+  const a=+$("from").value,b=+$("to").value,r=$("pres");
+  if(a===b)return res(r,false,"محطتا الركوب والوصول متطابقتان");
+  const p=fare(a,b);
+  if($("pay").value==="رصيد الكارت الذكي"){
+    if(S.bal<p)return res(r,false,"رصيد الكارت غير كافٍ","اشحن الكارت أو اختر وسيلة دفع أخرى");
+    S.bal-=p;
+  }
+  const code="T"+Math.floor(100000+Math.random()*900000);
+  S.tk.unshift({code,a,b,p,used:false,time:now()});
+  S.sales.push({a,p});
+  res(r,true,"تم الدفع وإصدار التذكرة","رمز التذكرة: "+code);
+  draw();
+};
+document.querySelectorAll("[data-top]").forEach(b=>b.onclick=()=>{S.bal+=+b.dataset.top;draw()});
+
+function gate(type){
+  const g=+$("gst").value,r=$("gres");let ok=false,why="",who="";
+  if(type==="tk"){
+    const t=S.tk.find(x=>x.code===$("gt").value);who=t?t.code:"—";
+    if(!t)why="لا توجد تذكرة. اشترِ تذكرة أولًا";
+    else if(t.used)why="التذكرة مستخدمة من قبل";
+    else if(t.a!==g)why="التذكرة لمحطة ركوب أخرى ("+ST[t.a]+")";
+    else{ok=true;t.used=true}
+  }else{
+    who="كارت ذكي";
+    if(S.bal<FARE)why="رصيد الكارت غير كافٍ";
+    else{ok=true;S.bal-=FARE}
+  }
+  S.log.unshift({time:now(),g,who,ok,why});
+  res(r,ok,ok?"تفضّل بالمرور ✓":"مرفوض ✕",ok?(type==="cd"?"تم خصم "+FARE+" جنيه، الرصيد "+S.bal:"تم التحقق وتغيير حالة التذكرة إلى مستخدمة"):why);
+  draw();
+}
+$("gtk").onclick=()=>gate("tk");$("gcd").onclick=()=>gate("cd");
+
+function draw(){
+  $("bal").textContent=S.bal;upPrice();
+  $("tl").innerHTML=S.tk.length?S.tk.slice(0,4).map(t=>`<div class="t">${qr(t.code)}<div><b>${ST[t.a]} ← ${ST[t.b]}</b><small>${t.code} · ${t.p} جنيه · ${t.time}</small><span class="tag ${t.used?"u":"v"}">${t.used?"مستخدمة":"صالحة"}</span></div></div>`).join(""):'<div class="e">لا توجد تذاكر بعد</div>';
+  const cur=$("gt").value;
+  $("gt").innerHTML=S.tk.length?S.tk.map(t=>`<option value="${t.code}">${t.code} — ${ST[t.a]} ← ${ST[t.b]} (${t.used?"مستخدمة":"صالحة"})</option>`).join(""):'<option value="">لا توجد تذاكر</option>';
+  if(cur)$("gt").value=cur;
+  $("glog").innerHTML=S.log.length?S.log.slice(0,6).map(l=>`<div class="lg"><span>${l.time} · ${ST[l.g]} · ${l.who}</span><span class="tag ${l.ok?"v":"u"}">${l.ok?"مسموح":"مرفوض: "+l.why}</span></div>`).join(""):'<div class="e">لا توجد عمليات بعد</div>';
+  const rev=S.sales.reduce((s,x)=>s+x.p,0),okc=S.log.filter(l=>l.ok).length;
+  $("k1").textContent=S.sales.length;$("k2").textContent=rev;$("k3").textContent=okc;$("k4").textContent=S.log.length-okc;
+  const by={};S.sales.forEach(s=>by[s.a]=(by[s.a]||0)+1);
+  const mx=Math.max(1,...Object.values(by));
+  $("bars").innerHTML=Object.keys(by).length?Object.keys(by).map(k=>`<div class="bar"><span>${ST[k]}</span><i style="width:${by[k]/mx*60}%"></i><span>${by[k]}</span></div>`).join(""):'<div class="e">لا توجد مبيعات بعد</div>';
+  const bad=S.mc.filter(m=>!m.ok);
+  $("al").style.display=bad.length?"block":"none";
+  $("al").textContent=bad.length?"تنبيه عطل: "+bad.map(m=>m.n).join("، ")+" — تم إخطار فنيي الصيانة":"";
+  $("mc").innerHTML=S.mc.map((m,i)=>`<div class="m"><span>${m.n} · <span class="tag ${m.ok?"v":"u"}">${m.ok?"تعمل":"معطلة"}</span></span><button data-m="${i}">${m.ok?"محاكاة عطل":"إصلاح"}</button></div>`).join("");
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mc[b.dataset.m].ok=!S.mc[b.dataset.m].ok;draw()});
+}
+$("rst").onclick=()=>{S=fresh();$("pres").className="res";$("gres").className="res";draw()};
+draw();
+</script>
+</body>
+</html>
